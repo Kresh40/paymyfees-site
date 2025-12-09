@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>PayMyFees - Smart Education Finance</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background: linear-gradient(135deg, #f8f9fa 0%, #e8ecf1 100%);
+ overflow-x: hidden;
+ }
+
+ /* Navigation Bar - blended into hero */
+ nav {
+ position: absolute; /* overlay inside hero */
+ top: 0;
+ left: 0;
+ right: 0;
+ background: transparent;
+ padding: 1.25rem 3rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ z-index: 1000;
+ box-shadow: none;
+ }
+
+ .logo-container {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ cursor: pointer;
+ }
+
+ .logo-icon {
+ width: 40px;
+ height: 40px;
+ background-color: #001f54;
+ border-radius: 8px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: 700;
+ color: #ffffff;
+ font-size: 20px;
+ }
+
+ .logo-text {
+ font-size: 1.5rem;
+ font-weight: 700;
+ color: #0b2a66;
+ letter-spacing: -0.5px;
+ }
+
+ .nav-menu {
+ display: flex;
+ gap: 3rem;
+ align-items: center;
+ flex: 1;
+ justify-content: center;
+ }
+
+ .nav-menu a {
+ color: #1a1a1a;
+ text-decoration: none;
+ font-size: 0.95rem;
+ font-weight: 500;
+ transition: opacity 0.3s ease;
+ cursor: pointer;
+ }
+
+ .nav-menu a:hover {
+ opacity: 0.7;
+ }
+
+ .nav-cta {
+ display: flex;
+ gap: 1rem;
+ align-items: center;
+ }
+
+ .btn-waitlist-nav {
+ background-color: #001f54;
+ color: #ffffff;
+ padding: 0.625rem 1.5rem;
+ border-radius: 10px;
+ border: none;
+ font-weight: 600;
+ font-size: 0.9rem;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ }
+
+ .btn-waitlist-nav:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 4px 14px rgba(0, 31, 84, 0.25);
+ }
+
+ /* Hero Section */
+ .hero {
+ margin-top: 0; /* nav overlays */
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ align-items: center;
+ gap: 4rem;
+ padding: 2.5rem 3rem 1.5rem; /* reduced top and bottom padding */
+ min-height: auto;
+ background: linear-gradient(135deg, #f8f9fa 0%, #e8ecf1 100%);
+ position: relative;
+ overflow: hidden;
+ }
+
+
+
+ /* Left Column */
+ .hero-left {
+ z-index: 2;
+ display: flex;
+ flex-direction: column;
+ gap: 1.5rem;
+ max-width: 1400px;
+ margin-left: 14%;
+ 
+ }
+
+ .badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ background-color: #fff8f0;
+ padding: 0.625rem 1.25rem;
+ border-radius: 12px;
+ margin: auto;
+ width: fit-content;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+ }
+
+ .badge-icon {
+ width: 16px;
+ height: 16px;
+ background-color: #ffc107;
+ border-radius: 50%;
+ }
+
+ .badge-text {
+ font-size: 0.875rem;
+ font-weight: 600;
+ color: #f59e0b;
+ letter-spacing: 0.3px;
+ }
+
+ .hero-heading-wrapper {
+ display: flex;
+ align-items: flex-start;
+ gap: 1.5rem;
+ }
+
+ .hero-heading-icon {
+ width: 60px;
+ height: 60px;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin-top: -1rem;
+ }
+
+ .hero-icon-image {
+ width: 60px;
+ height: 60px;
+ border-radius: 12px;
+ background-color: #E5E7EB;
+ object-fit: cover;
+ }
+
+
+ .hero-heading .highlight {
+ color: #00225a;
+ font-weight: 700;
+ 
+ }
+
+ .hero-subheading {
+ font-size: 1rem;
+ line-height: 1.7;
+ color: #6b7280;
+ max-width: 560px; 
+ /* longer line like Figma */
+ }
+
+ .hero-buttons {
+ display: flex;
+ gap: 1rem;
+ margin-top: 0.5rem;
+ }
+
+ .btn {
+ padding: 0.875rem 2.5rem;
+ border-radius: 6px;
+ font-size: 1rem;
+ font-weight: 600;
+ border: none;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ text-decoration: none;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ .btn-secondary {
+ background-color: #ffffff;
+ color: #001f54;
+ border: 2px solid #001f54;
+ }
+
+ .btn-secondary:hover {
+ background-color: #f8f9fa;
+ transform: translateY(-2px);
+ box-shadow: 0 4px 12px rgba(0, 31, 84, 0.15);
+ }
+
+ .btn-primary {
+ background-color: #001f54;
+ color: #ffffff;
+ }
+
+ .btn-primary:hover {
+ background-color: #001844;
+ transform: translateY(-2px);
+ box-shadow: 0 4px 12px rgba(0, 31, 84, 0.3);
+ }
+
+ /* Right Column */
+ .hero-right {
+ position: relative;
+ z-index: 1;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ .image-container {
+ position: relative;
+ width: 100%;
+ max-width: 550px;
+ aspect-ratio: 50/69;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+
+
+
+
+ .student-image {
+ position: relative;
+ top: 40px;
+ z-index: 2;
+ width: 100%;
+ height: 100%;
+ border-radius: 18px;
+ object-fit: cover;
+ object-position: center top;
+ box-shadow: 550px 180px 0 -520px #FFD700, -380px 220px 0 -320px #FFD700;
+ }
+
+ .long-triangle {
+ position: absolute;
+ bottom: -219px;
+ left: 50%;
+ transform: translateX(-50%);
+ width: 0;
+ height: 0;
+ border-left: 350px solid transparent;
+ border-right: 350px solid transparent;
+ border-bottom: 900px solid #fae77edb;
+ z-index: 1;
+ opacity: 0.8;
+ }
+
+ /* Floating Cards */
+ .floating-cards {
+ position: absolute;
+ width: 100%;
+ height: 100%;
+ top: 0;
+ left: 0;
+ z-index: 3;
+ pointer-events: none;
+ }
+
+ .card {
+ position: absolute;
+ background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+ border: 1px solid rgba(0, 0, 0, 0.1);
+ border-radius: 24px;
+ padding: 0.75rem;
+ box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+ pointer-events: auto;
+ color: #1a1a1a;
+ overflow: hidden;
+ }
+
+ .card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+ z-index: 1;
+ }
+
+ @keyframes float {
+ 0%, 100% {
+ transform: translateY(0px);
+ }
+ 50% {
+ transform: translateY(-10px);
+ }
+ }
+
+.card-secure {
+top: 390px;
+right: 0;
+width: 280px;
+background: radial-gradient(circle, rgba(243, 245, 249, 0.2) 0%, rgba(73, 97, 115, 0.2) 100%);
+backdrop-filter: blur(15px);
+border: 1px solid rgba(255, 255, 255, 0.3);
+box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.card-tuition {
+bottom: 40px;
+left: 0;
+width: 260px;
+height: fit-content;
+max-height: 100px;
+overflow: hidden;
+background: radial-gradient(circle, rgba(243, 245, 249, 0.2) 0%, rgba(73, 97, 115, 0.2) 100%);
+backdrop-filter: blur(15px);
+border: 1px solid rgba(255, 255, 255, 0.3);
+box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Gentle float animation for both cards (optional, subtle) */
+.card-secure, .card-tuition {
+animation: subtleFloat 6s ease-in-out infinite;
+will-change: transform;
+}
+
+@keyframes subtleFloat {
+0%,100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-6px) rotate(0deg); }
+}
+
+/* Responsive tweaks so cards stay nicely placed on smaller screens */
+@media (max-width: 1024px) {
+.card-secure {
+top: 8%;
+right: 2%;
+width: 250px;
+transform: rotate(-1deg);
+}
+.card-tuition {
+bottom: 2%;
+left: 3%;
+width: 220px;
+transform: rotate(0.5deg);
+}
+}
+
+@media (max-width: 768px) {
+.card-secure {
+top: 4%;
+right: 3%;
+width: 220px;
+transform: none;
+}
+.card-tuition {
+bottom: 3%;
+left: 3%;
+width: 210px;
+transform: none;
+}
+.floating-cards { pointer-events: none; } /* keep these non-interactive on tiny screens */
+}
+
+ .card-header {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.375rem;
+ }
+
+ .card-icon {
+ width: 40px;
+ height: 40px;
+ background-color: #e8f5e9;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.5rem;
+ flex-shrink: 0;
+ }
+
+ .card-icon.secure {
+ background-color: #e3f2fd;
+ }
+
+ .card-icon.tuition {
+ background-color: #f0f4ff;
+ }
+
+ .card-title {
+ font-size: 1rem;
+ font-weight: 700;
+ color: #1a1a1a;
+ line-height: 1.2;
+ white-space: nowrap;
+ }
+
+ .card-description {
+ font-size: 0.8rem;
+ color: rgba(0, 0, 0, 0.7);
+ line-height: 1.4;
+ }
+
+ .card-highlight {
+ font-size: 1rem;
+ font-weight: 800;
+ color: #1a1a1a;
+ margin: 0;
+ line-height: 1;
+ }
+
+ .card-support {
+ font-size: 0.7rem;
+ color: rgba(0, 0, 0, 0.7);
+ line-height: 1.2;
+ margin: 0;
+ }
+
+ /* Make floating hero cards' text white */
+.floating-cards .card {
+  color: #ffffff;
+}
+
+/* Ensure specific card text elements use readable white shades */
+.floating-cards .card .card-title,
+.floating-cards .card .card-highlight {
+  color: #ffffff;
+}
+
+.floating-cards .card .card-description,
+.floating-cards .card .card-support {
+  color: rgba(255,255,255,0.95);
+}
+
+/* If any inner elements set explicit darker colors, force white for hero cards */
+.floating-cards .card * {
+  color: inherit !important;
+}
+
+/* Responsive Design */
+ @media (max-width: 1200px) {
+ .hero-heading { font-size: 3.5rem; }
+ .hero-heading-icon { width: 50px; height: 50px; }
+ }
+
+ @media (max-width: 1024px) {
+ nav { padding: 1rem 2rem; }
+ .nav-menu { gap: 2rem; }
+ .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; gap: 2rem; min-height: auto; }
+ .hero-heading { font-size: 3rem; }
+ .hero-subheading { max-width: 600px; }
+ .image-container { max-width: 420px; }
+ .card-secure { right: 5%; width: 260px; }
+ .card-tuition { left: 5%; width: 240px; }
+ }
+
+ @media (max-width: 768px) {
+ .hero-heading-wrapper {
+ gap: 1rem;
+ }
+ 
+ .hero-heading-icon {
+ width: 45px;
+ height: 45px;
+ }
+
+ nav {
+ padding: 0.875rem 1.5rem;
+ flex-wrap: wrap;
+ gap: 1rem;
+ position: absolute;
+ }
+ .logo-text { font-size: 1.25rem; }
+ .nav-menu { gap: 1rem; order: 3; width: 100%; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+ .nav-menu a { font-size: 0.85rem; }
+
+ .hero { padding: 7rem 1.5rem 2rem; }
+ .hero-heading { font-size: 2.4rem; }
+ .hero-buttons { flex-direction: column; gap: 0.75rem; }
+ .btn { width: 100%; }
+ .image-container { max-width: 340px; }
+ .bg-shape { width: 240px; height: 240px; }
+ .card-secure { top: 10%; right: 0; width: 220px; }
+ .card-tuition { bottom: 10%; left: 0; width: 210px; }
+ .card { padding: 1rem; }
+ .card-title { font-size: 0.9rem; }
+ .card-description { font-size: 0.75rem; }
+ }
+
+ /* Early Access Section */
+ .early-access {
+ padding: 1rem 3rem;
+ background: #ffffff;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 1.5rem;
+ }
+
+ .early-access-form-container {
+ width: 100%;
+ max-width: 700px;
+ display: flex;
+ flex-direction: column;
+ gap: 2rem;
+ align-items: center;
+ }
+
+ .early-access-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.625rem;
+ background-color: #dbe9ff;
+ padding: 0.875rem 1.75rem;
+ border-radius: 24px;
+ box-shadow: 0 4px 16px rgba(0, 31, 84, 0.15);
+ }
+
+ .early-access-badge-icon {
+ width: 18px;
+ height: 18px;
+ background-color: #4f46e5;
+ border-radius: 50%;
+ flex-shrink: 0;
+ }
+
+ .early-access-badge-text {
+ font-size: 0.95rem;
+ font-weight: 700;
+ color: #001f54;
+ letter-spacing: 0.3px;
+ }
+
+ .form-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1.5rem;
+ width: 100%;
+ }
+
+ .form-group {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ }
+
+ .form-group.full-width {
+ grid-column: 1 / -1;
+ }
+
+ .form-label {
+ font-size: 0.95rem;
+ font-weight: 600;
+ color: #1a1a1a;
+ letter-spacing: -0.2px;
+ }
+
+ .form-input,
+ .form-select {
+ padding: 0.875rem 1.125rem;
+ border: 1px solid #e5e7eb;
+ border-radius: 8px;
+ font-size: 0.95rem;
+ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background-color: #f9fafb;
+ color: #6b7280;
+ transition: all 0.2s ease;
+ }
+
+ .form-input:focus,
+ .form-select:focus {
+ outline: none;
+ border-color: #4f46e5;
+ background-color: #ffffff;
+ box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+ }
+
+ .form-select {
+ appearance: none;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+ background-repeat: no-repeat;
+ background-position: right 1rem center;
+ padding-right: 2.5rem;
+ }
+
+ .phone-input-wrapper {
+ display: flex;
+ gap: 0.75rem;
+ }
+
+ .phone-country-selector {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 0.875rem 0.875rem;
+ border: 1px solid #e5e7eb;
+ border-radius: 8px;
+ background-color: #f9fafb;
+ min-width: 100px;
+ cursor: pointer;
+ font-size: 0.9rem;
+ font-weight: 500;
+ color: #1a1a1a;
+ transition: all 0.2s ease;
+ }
+
+ .phone-country-selector:hover {
+ border-color: #d1d5db;
+ }
+
+ .phone-country-flag {
+ font-size: 1.25rem;
+ }
+
+ .phone-number-input {
+ flex: 1;
+ }
+
+ .join-waitlist-btn {
+ background-color: #001f54;
+ color: #ffffff;
+ padding: 1rem 2rem;
+ border: none;
+ border-radius: 12px;
+ font-size: 1rem;
+ font-weight: 700;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ width: 100%;
+ letter-spacing: -0.3px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ .join-waitlist-btn:hover {
+ background-color: #001844;
+ transform: translateY(-2px);
+ box-shadow: 0 6px 16px rgba(0, 31, 84, 0.25);
+ }
+
+ .early-access-content {
+ text-align: center;
+ max-width: 800px;
+ }
+
+ .early-access-heading {
+ font-size: 2.75rem;
+ font-weight: 700;
+ color: #1a1a1a;
+ line-height: 1.15;
+ letter-spacing: -0.5px;
+ margin-bottom: 1rem;
+ }
+
+ .early-access-heading .highlight {
+ color: #001f54;
+ font-weight: 800;
+ }
+
+ .early-access-subheading {
+ font-size: 1.1rem;
+ color: #6b7280;
+ line-height: 1.6;
+ letter-spacing: -0.2px;
+ }
+
+ @media (max-width: 768px) {
+ .early-access {
+ padding: 4rem 2rem;
+ gap: 2.5rem;
+ }
+
+ .form-grid {
+ grid-template-columns: 1fr;
+ gap: 1.25rem;
+ }
+
+ .early-access-heading {
+ font-size: 2rem;
+ }
+
+ .early-access-subheading {
+ font-size: 1rem;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .early-access {
+ padding: 3rem 1.5rem;
+ gap: 2rem;
+ }
+
+ .form-grid {
+ gap: 1rem;
+ }
+
+ .early-access-form-container {
+ gap: 1.5rem;
+ }
+
+ .early-access-heading {
+ font-size: 1.5rem;
+ }
+
+ .early-access-subheading {
+ font-size: 0.95rem;
+ }
+
+ .phone-input-wrapper {
+ flex-direction: column;
+ }
+
+ .phone-country-selector {
+ width: 100%;
+ min-width: unset;
+ }
+ }
+ 
+ @media (max-width: 480px) {
+ nav { padding: 0.75rem 1rem; }
+ .logo-container { gap: 0.5rem; }
+ .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+ .logo-text { font-size: 1rem; }
+ .nav-menu { display: none; }
+
+ .hero { padding: 6.5rem 1rem 1.5rem; grid-template-columns: 1fr; }
+ .hero-heading-wrapper {
+ gap: 0.75rem;
+ flex-direction: column;
+ }
+ 
+ .hero-heading-icon {
+ width: 40px;
+ height: 40px;
+ margin-top: 0;
+ }
+ 
+ .hero-heading { font-size: 1.9rem; }
+ .hero-subheading { font-size: 0.98rem; }
+ .btn { font-size: 0.9rem; padding: 0.75rem 1.5rem; }
+ .image-container { max-width: 100%; }
+ .card-secure { width: 190px; padding: 0.875rem; }
+ .card-tuition { width: 180px; padding: 0.875rem; }
+ }
+
+ /* Why Thousands Trust Section */
+ .why-trust {
+ position: relative;
+ background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(0, 31, 84, 0.4)), url('./images/shapes.png');
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+ padding: 2.5rem 3rem;
+ overflow: hidden;
+ }
+
+ .why-trust-content {
+ position: relative;
+ z-index: 1;
+ max-width: 1400px;
+ margin: 0 auto;
+ }
+
+ .why-trust-top {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ align-items: center;
+ gap: 4rem;
+ margin-bottom: 2.5rem;
+ padding-bottom: 2rem;
+ border-bottom: 1px solid rgba(0, 31, 84, 0.1);
+ }
+
+ .why-trust-text {
+ font-size: 1.5rem;
+ line-height: 1.4;
+ color: #1a1a1a;
+ font-weight: 600;
+ max-width: 600px;
+ }
+
+ .why-trust-stars {
+ position: relative;
+ height: 250px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ .constellation-image {
+ width: 100%;
+ max-width: 450px;
+ height: auto;
+ margin-top: 30px;
+ }
+
+ .star-icon {
+ position: absolute;
+ font-size: 3rem;
+ color: #1a1a1a;
+ font-weight: bold;
+ display: none;
+ }
+
+ .star-1 { top: 20px; right: 40px; }
+ .star-2 { top: 80px; right: 100px; }
+ .star-3 { top: 60px; left: 60px; }
+ .star-4 { bottom: 30px; right: 80px; }
+ .star-5 { bottom: 80px; left: 40px; }
+
+ .star-line {
+ position: absolute;
+ border: 2px dashed #1a1a1a;
+ opacity: 0.3;
+ display: none;
+ }
+
+ .line-1 { top: 40px; right: 50px; width: 80px; height: 60px; border-top: 2px dashed; border-right: 2px dashed; }
+ .line-2 { top: 100px; right: 120px; width: 100px; height: 40px; border-top: 2px dashed; border-left: 2px dashed; }
+ .line-3 { bottom: 50px; right: 100px; width: 80px; height: 70px; border-bottom: 2px dashed; border-right: 2px dashed; }
+
+ .why-trust-center {
+ text-align: center;
+ margin-bottom: 2.5rem;
+ }
+
+ .why-trust-heading {
+ font-size: 2.5rem;
+ font-weight: 700;
+ color: #1a1a1a;
+ margin-bottom: 1rem;
+ letter-spacing: -0.5px;
+ }
+
+ .why-trust-subheading {
+ font-size: 1.1rem;
+ color: #6b7280;
+ letter-spacing: -0.2px;
+ }
+
+ .trust-cards-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ grid-template-rows: auto auto;
+ gap: 1.5rem;
+ position: relative;
+ }
+
+.trust-card {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+ .trust-card:hover {
+ transform: translateY(-4px);
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+ }
+
+ .trust-card:nth-child(1) {
+ grid-column: 1;
+ grid-row: 1 / span 2;
+ }
+
+ .trust-card-large {
+ grid-column: 2 / span 2;
+ grid-row: 1;
+ padding: 1rem;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ align-items: center;
+ gap: 1.5rem;
+ }
+
+ .trust-card:nth-child(3) {
+ grid-column: 2;
+ grid-row: 2;
+ }
+
+ .trust-card:nth-child(4) {
+ grid-column: 3;
+ grid-row: 2;
+ }
+
+ .trust-card-image-placeholder {
+ width: 100%;
+ aspect-ratio: 1.5 / 1;
+ background-color: #f0f4f8;
+ border-radius: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ font-size: 1rem;
+ font-weight: 500;
+ }
+
+ .trust-card-large-content {
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ }
+
+ .trust-card-icon {
+ width: 60px;
+ height: 60px;
+ background-color: #e3f2fd;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 2rem;
+ margin-bottom: 1rem;
+ }
+
+ .key-icon {
+ position: absolute;
+ top: 1rem;
+ right: 1rem;
+ font-size: 1.5rem;
+ color: #ffc107;
+ }
+
+ .arrow-icon {
+ position: absolute;
+ bottom: 1rem;
+ right: 1rem;
+ font-size: 1.5rem;
+ color: #001f54;
+ }
+
+ .trust-card-title {
+ font-size: 1.3rem;
+ font-weight: 700;
+ color: #1a1a1a;
+ margin-bottom: 0.75rem;
+ letter-spacing: -0.3px;
+ }
+
+  .trust-card-description {
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  letter-spacing: -0.2px;
+  }
+
+ .trust-card-image-first {
+ display: flex;
+ flex-direction: column;
+ position: relative;
+ }
+
+ .trust-card-image-placeholder-border {
+ width: 100%;
+ aspect-ratio: 1 / 0.7;
+ background-color: #f0f4f8;
+ border: 2px solid #e5e7eb;
+ border-radius: 16px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ font-size: 1rem;
+ font-weight: 500;
+ margin-bottom: 1.5rem;
+ position: relative;
+ }
+
+ .trust-card-corner-image {
+ position: absolute;
+ top: 10px;
+ left: 0;
+ width: 290px;
+ height: 180px;
+ object-fit: cover;
+ border-radius: 8px;
+ }
+
+ .trust-card-text-content {
+ flex-grow: 1;
+ display: flex;
+ flex-direction: column;
+ }
+
+ .trust-card-icon-bottom {
+ align-self: center;
+ margin-top: 1.5rem;
+ margin-bottom: 0;
+ }
+
+ .trust-card-subtitle {
+ font-size: 0.85rem;
+ color: #9ca3af;
+ margin-bottom: 0.75rem;
+ font-weight: 600;
+ }
+
+ .trust-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ background-color: #001f54;
+ color: #ffffff;
+ padding: 0.7rem 1.5rem;
+ border-radius: 10px;
+ border: none;
+ font-weight: 600;
+ font-size: 0.9rem;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ text-decoration: none;
+ }
+
+ .trust-btn:hover {
+ background-color: #001844;
+ transform: translateY(-2px);
+ box-shadow: 0 4px 12px rgba(0, 31, 84, 0.3);
+ }
+
+ .trust-btn-arrow::after {
+ content: '→';
+ margin-left: 0.25rem;
+ }
+
+ .trust-card-large .trust-card-accent {
+ position: absolute;
+ width: 80px;
+ height: 80px;
+ background-color: #ffc107;
+ border-radius: 50%;
+ opacity: 0.2;
+ bottom: -30px;
+ left: 30px;
+ }
+
+ .trust-card .trust-card-accent {
+ position: absolute;
+ width: 70px;
+ height: 70px;
+ background-color: #ffc107;
+ border-radius: 50%;
+ opacity: 0.15;
+ bottom: -20px;
+ right: -20px;
+ }
+
+ @media (max-width: 1024px) {
+ .why-trust {
+ padding: 4rem 2rem;
+ }
+
+ .why-trust-top {
+ grid-template-columns: 1fr;
+ gap: 2rem;
+ margin-bottom: 4rem;
+ padding-bottom: 2rem;
+ }
+
+ .why-trust-heading {
+ font-size: 2rem;
+ }
+
+ .trust-cards-grid {
+ grid-template-columns: 1fr;
+ }
+
+ .trust-card-large {
+ grid-row: auto;
+ grid-column: auto;
+ grid-template-columns: 1fr;
+ }
+ }
+
+ @media (max-width: 768px) {
+ .why-trust {
+ padding: 3rem 1.5rem;
+ }
+
+ .why-trust-text {
+ font-size: 1.5rem;
+ }
+
+ .why-trust-heading {
+ font-size: 1.75rem;
+ }
+
+ .trust-cards-grid {
+ gap: 1.5rem;
+ }
+
+ .trust-card {
+ padding: 1.5rem;
+ }
+
+ .trust-card-large {
+ grid-template-columns: 1fr;
+ padding: 1.5rem;
+ }
+
+ .trust-card-icon {
+ width: 60px;
+ height: 60px;
+ font-size: 2rem;
+ margin-bottom: 1rem;
+ }
+
+ .trust-card-title {
+ font-size: 1.25rem;
+ }
+
+ .trust-card-description {
+ font-size: 0.9rem;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .why-trust {
+ padding: 2rem 1rem;
+ }
+
+ .why-trust-text {
+ font-size: 1.25rem;
+ }
+
+ .why-trust-heading {
+ font-size: 1.5rem;
+ }
+
+ .why-trust-subheading {
+ font-size: 1rem;
+ }
+
+ .trust-cards-grid {
+ gap: 1rem;
+ }
+
+ .trust-card {
+ padding: 1.25rem;
+ }
+
+ .trust-card-title {
+ font-size: 1.1rem;
+ }
+
+ .trust-card-description {
+ font-size: 0.85rem;
+ }
+
+ .star-icon {
+ font-size: 2rem;
+ }
+ }
+
+ /* Premium Access Section */
+ .premium-access {
+ padding: 5rem 3rem;
+ background: #ffffff;
+ position: relative;
+ overflow: hidden;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ min-height: 80vh;
+ }
+
+ .premium-access-card {
+ position: relative;
+ z-index: 1;
+ background: linear-gradient(135deg, #001f54 0%, #001844 100%);
+ border-radius: 24px;
+ padding: 3.5rem;
+ max-width: 900px;
+ width: 100%;
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+ overflow: hidden;
+ }
+
+ .premium-access-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background-image: 
+ linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 76%, transparent 77%, transparent),
+ linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 76%, transparent 77%, transparent);
+ background-size: 80px 80px;
+ pointer-events: none;
+ z-index: 0;
+ }
+
+ .premium-access-content {
+ position: relative;
+ z-index: 1;
+ }
+
+ .premium-access-heading {
+ font-size: 2.25rem;
+ font-weight: 700;
+ color: #ffffff;
+ text-align: center;
+ line-height: 1.2;
+ margin-bottom: 1rem;
+ letter-spacing: -0.5px;
+ }
+
+ .premium-access-subheading {
+ font-size: 1rem;
+ color: rgba(255, 255, 255, 0.85);
+ text-align: center;
+ line-height: 1.6;
+ margin-bottom: 2.5rem;
+ letter-spacing: -0.2px;
+ }
+
+ .premium-form-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1.5rem;
+ margin-bottom: 1.5rem;
+ }
+
+ .premium-form-group {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ }
+
+ .premium-form-label {
+ font-size: 0.95rem;
+ font-weight: 600;
+ color: rgba(255, 255, 255, 0.95);
+ letter-spacing: -0.2px;
+ }
+
+ .premium-form-input,
+ .premium-form-select {
+ padding: 0.875rem 1.125rem;
+ border: 1px solid #e5e7eb;
+ border-radius: 8px;
+ font-size: 0.95rem;
+ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background-color: rgba(255, 255, 255, 0.98);
+ color: #374151;
+ transition: all 0.2s ease;
+ }
+
+ .premium-form-input::placeholder {
+ color: #9ca3af;
+ }
+
+ .premium-form-input:focus,
+ .premium-form-select:focus {
+ outline: none;
+ border-color: #4f46e5;
+ background-color: #ffffff;
+ box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+ }
+
+ .premium-form-select {
+ appearance: none;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23374151' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+ background-repeat: no-repeat;
+ background-position: right 1rem center;
+ padding-right: 2.5rem;
+ }
+
+ .premium-phone-input-wrapper {
+ display: flex;
+ gap: 0;
+ }
+
+ .premium-phone-country-selector {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 0.875rem 1rem;
+ border: 1px solid #e5e7eb;
+ border-right: none;
+ border-radius: 8px 0 0 8px;
+ background-color: rgba(255, 255, 255, 0.98);
+ min-width: 90px;
+ cursor: pointer;
+ font-size: 0.9rem;
+ font-weight: 500;
+ color: #374151;
+ transition: all 0.2s ease;
+ }
+
+ .premium-phone-country-selector:hover {
+ border-color: #d1d5db;
+ }
+
+ .premium-phone-country-flag {
+ font-size: 1.1rem;
+ }
+
+ .premium-phone-number-input {
+ flex: 1;
+ border-radius: 0 8px 8px 0 !important;
+ border-left: none !important;
+ border-color: #e5e7eb !important;
+ }
+
+ .premium-join-waitlist-btn {
+ background: linear-gradient(135deg, #00378c 0%, #001f54 100%);
+ color: #ffffff;
+ padding: 1rem 2rem;
+ border: none;
+ border-radius: 8px;
+ font-size: 1rem;
+ font-weight: 700;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ width: 100%;
+ letter-spacing: -0.3px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ grid-column: 1 / -1;
+ box-shadow: 0 4px 16px rgba(0, 31, 84, 0.3);
+ }
+
+ .premium-join-waitlist-btn:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 6px 24px rgba(0, 31, 84, 0.4);
+ }
+
+ @media (max-width: 768px) {
+ .premium-access {
+ padding: 3rem 1.5rem;
+ min-height: auto;
+ }
+
+ .premium-access-card {
+ padding: 2.5rem;
+ }
+
+ .premium-form-grid {
+ grid-template-columns: 1fr;
+ gap: 1.25rem;
+ }
+
+ .premium-access-heading {
+ font-size: 1.75rem;
+ }
+
+ .premium-access-subheading {
+ font-size: 0.95rem;
+ }
+
+ .premium-phone-input-wrapper {
+ flex-direction: column;
+ gap: 0.75rem;
+ }
+
+ .premium-phone-country-selector {
+ width: 100%;
+ min-width: unset;
+ border-radius: 12px;
+ border-right: 1px solid rgba(255, 255, 255, 0.1);
+ }
+
+ .premium-phone-number-input {
+ border-radius: 12px !important;
+ border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .premium-access {
+ padding: 2rem 1rem;
+ }
+
+ .premium-access-card {
+ padding: 1.5rem;
+ }
+
+ .premium-access-heading {
+ font-size: 1.5rem;
+ }
+
+ .premium-access-subheading {
+ font-size: 0.9rem;
+ }
+
+ .premium-form-grid {
+ gap: 1rem;
+ }
+ }
+
+ /* Footer Section */
+ .footer {
+ background: linear-gradient(135deg, #001a47 0%, #002052 100%);
+ position: relative;
+ overflow: hidden;
+ padding: 2rem 3rem;
+ color: #ffffff;
+ }
+
+ .footer::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background-image: url('./images/footer-grid.png');
+ background-size: cover;
+ background-position: center bottom;
+ background-repeat: no-repeat;
+ background-attachment: fixed;
+ pointer-events: none;
+ z-index: 1;
+ }
+
+ .footer::after {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: linear-gradient(135deg, rgba(0, 20, 60, 0.9) 0%, rgba(0, 25, 70, 0.9) 100%);
+ pointer-events: none;
+ z-index: 1;
+ }
+
+
+ .footer-content {
+ position: relative;
+ z-index: 2;
+ max-width: 1400px;
+ margin: 0 auto;
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr 1.5fr;
+ gap: 4rem;
+ }
+
+ .footer-column {
+ display: flex;
+ flex-direction: column;
+ gap: 1.5rem;
+ }
+
+ .footer-logo-container {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ margin-bottom: 0.5rem;
+ }
+
+ .footer-logo-icon {
+ width: 40px;
+ height: 40px;
+ border-radius: 8px;
+ object-fit: cover;
+ }
+
+ .footer-logo-text {
+ font-size: 1.25rem;
+ font-weight: 700;
+ color: #ffffff;
+ letter-spacing: -0.3px;
+ }
+
+ .footer-tagline {
+ font-size: 0.95rem;
+ line-height: 1.6;
+ color: rgba(255, 255, 255, 0.9);
+ font-weight: 400;
+ }
+
+ .footer-social {
+ display: flex;
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+
+ .footer-social-link {
+ width: 44px;
+ height: 44px;
+ border: 2px solid rgba(255, 255, 255, 0.3);
+ border-radius: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #ffffff;
+ font-size: 1.2rem;
+ transition: all 0.3s ease;
+ cursor: pointer;
+ background: transparent;
+ text-decoration: none;
+ }
+
+ .footer-social-link:hover {
+ border-color: rgba(255, 255, 255, 0.7);
+ background: rgba(255, 255, 255, 0.1);
+ transform: translateY(-2px);
+ }
+
+ .footer-copyright {
+ font-size: 0.85rem;
+ color: rgba(255, 255, 255, 0.7);
+ margin-top: 2rem;
+ padding-top: 1.5rem;
+ border-top: 1px solid rgba(255, 255, 255, 0.1);
+ }
+
+ .footer-copyright-text {
+ display: block;
+ margin-bottom: 0.5rem;
+ }
+
+ .footer-mission {
+ font-size: 0.85rem;
+ color: rgba(255, 255, 255, 0.7);
+ }
+
+ .footer-column-title {
+ font-size: 1.1rem;
+ font-weight: 700;
+ color: #ffffff;
+ letter-spacing: -0.3px;
+ margin-bottom: 0.5rem;
+ }
+
+ .footer-column-link {
+ font-size: 0.95rem;
+ color: rgba(255, 255, 255, 0.85);
+ text-decoration: none;
+ transition: color 0.3s ease;
+ cursor: pointer;
+ }
+
+ .footer-column-link:hover {
+ color: #ffffff;
+ }
+
+ .footer-contact-item {
+ font-size: 0.95rem;
+ color: rgba(255, 255, 255, 0.85);
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ }
+
+ .footer-tagline-large {
+ font-size: 2.5rem;
+ font-weight: 700;
+ color: #ffffff;
+ line-height: 1.2;
+ letter-spacing: -0.5px;
+ text-align: left;
+ }
+
+ @media (max-width: 1024px) {
+ .footer {
+ padding: 4rem 2rem;
+ }
+
+ .footer-content {
+ grid-template-columns: 1fr 1fr 1fr 1fr;
+ gap: 2rem;
+ }
+
+ .footer-tagline-large {
+ font-size: 2rem;
+ }
+ }
+
+ @media (max-width: 768px) {
+ .footer {
+ padding: 3rem 1.5rem;
+ }
+
+ .footer-content {
+ grid-template-columns: 1fr 1fr;
+ gap: 2rem;
+ }
+
+ .footer-tagline-large {
+ grid-column: 1 / -1;
+ font-size: 1.75rem;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .footer {
+ padding: 2rem 1rem;
+ }
+
+ .footer-content {
+ grid-template-columns: 1fr;
+ gap: 2rem;
+ }
+
+ .footer-logo-text {
+ font-size: 1.1rem;
+ }
+
+ .footer-tagline {
+ font-size: 0.9rem;
+ }
+
+ .footer-tagline-large {
+ font-size: 1.5rem;
+ }
+
+ .footer-column-title {
+ font-size: 1rem;
+ }
+ }
+
+ 
+ </style>
+</head>
+<body>
+ <!-- Navigation Bar -->
+ <nav>
+ <div class="logo-container">
+ <div class="logo-icon">P</div>
+ <span class="logo-text">PayMyFees</span>
+ </div>
+ <div class="nav-menu">
+ <a href="#how-it-works">How It Works</a>
+ <a href="#for-students">For Students</a>
+ <a href="#for-schools">For Schools</a>
+ <a href="#contact">Contact Us</a>
+ </div>
+ <div class="nav-cta">
+ <button class="btn-waitlist-nav">Join Waitlist</button>
+ </div>
+ </nav>
+
+ <!-- Hero Section -->
+ <section class="hero">
+ <!-- Left Column -->
+ <div class="hero-left">
+ <div class="badge">
+ <div class="badge-icon"></div>
+ <center><span class="badge-text">Smart Education Finance</span></center>
+ </div>
+
+ <div class="hero-heading-wrapper">
+ <h1 class="hero-heading" style=" font-size: 2rem;">
+ Smart <span class="highlight">Financing</span> For&nbsp;Every <span class="highlight">Student</span>,<span class="highlight">Teacher</span>&<span class="highlight">School</span>.
+ </h1>
+ <div class="hero-heading-icon">
+ <img src="./images/Screenshot 2025-12-05 160653.png" alt="Icon" class="hero-icon-image">
+ </div>
+ </div>
+
+ <p class="hero-subheading">
+ We're redefining access to learning, helping every student and institution achieve their goals through smart, inclusive financial solutions.
+ </p>
+
+ <div class="hero-buttons">
+ <button class="btn btn-secondary">Learn More</button>
+ <button class="btn btn-primary">Get Started</button>
+ </div>
+ </div>
+
+ <!-- Right Column -->
+ <div class="hero-right">
+ <div class="image-container">
+ <div class="bg-shape"></div>
+ <div class="student-left-hand"></div>
+ <img src="./images/paymyfees 2.png" alt="Student with books" class="student-image">
+ <div class="long-triangle"></div>
+
+ <!-- Floating Cards -->
+ <div class="floating-cards">
+ <!-- Secure Platform Card -->
+ <div class="card card-secure">
+ <div class="card-header">
+ <div class="card-icon secure">🔒</div>
+ <div class="card-title">Secure Platform</div>
+ </div>
+ <p class="card-description">
+ Every payment is traceable, verified, and protected end-to-end.
+ </p>
+ </div>
+
+ <!-- Tuition Coverage Card -->
+ <div class="card card-tuition">
+ <div class="card-header">
+ <div class="card-icon tuition">💰</div>
+ <div style="display: flex; align-items: baseline; gap: 0.25rem;">
+ <span style="font-size: 0.7rem; color: rgba(255, 255, 255, 0.7);">UP TO</span>
+ <div class="card-highlight">100%</div>
+ </div>
+ </div>
+ <p style="font-size: 0.8rem; font-weight: 600; color: #FFFFFF; margin-bottom: 0.25rem; margin-top: 0;">Tuition Coverage</p>
+ <p class="card-support">Tuition paid upfront</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Early Access Section -->
+ <section class="early-access">
+ <div class="early-access-form-container">
+ <div class="early-access-badge">
+ <div class="early-access-badge-icon"></div>
+ <span class="early-access-badge-text">Get Early Access Now</span>
+ </div>
+
+ <form class="form-grid">
+ <div class="form-group">
+ <label class="form-label">Role</label>
+ <select class="form-input form-select">
+ <option value="">Select Role</option>
+ <option value="student">Student</option>
+ <option value="teacher">Teacher</option>
+ <option value="parent">Parent</option>
+ <option value="school">School Administrator</option>
+ </select>
+ </div>
+
+ <div class="form-group">
+ <label class="form-label">Full Name</label>
+ <input type="text" class="form-input" placeholder="Ola Edun">
+ </div>
+
+ <div class="form-group">
+ <label class="form-label">Email</label>
+ <input type="email" class="form-input" placeholder="Olaedun@gmail.com">
+ </div>
+
+ <div class="form-group">
+ <label class="form-label">Phone Number</label>
+ <div class="phone-input-wrapper">
+ <div class="phone-country-selector">
+ <span class="phone-country-flag">🇳🇬</span>
+ <span>+234</span>
+ </div>
+ <input type="tel" class="form-input phone-number-input" placeholder="Enter phone number">
+ </div>
+ </div>
+
+ <button type="submit" class="join-waitlist-btn form-group full-width">Join Waitlist</button>
+ </form>
+ </div>
+
+ <div class="early-access-content">
+ <h2 class="early-access-heading">
+ Building <span class="highlight">Financial Access</span> for Every Learner.
+ </h2>
+ <p class="early-access-subheading">
+ PayMyFees makes tuition payments faster, safer, and more accessible.
+ </p>
+ </div>
+ </section>
+
+ <!-- Why Thousands Trust Section -->
+ <section class="why-trust">
+ <div class="why-trust-content">
+ <!-- Top Section -->
+ <div class="why-trust-top">
+ <div class="why-trust-text">
+ We believe education should never stop because of finances. Our platform helps students pay tuition in full or in flexible plans, and enables schools to access verified funding that keeps operations steady.
+ </div>
+ <div class="why-trust-stars">
+ <img src="./images/constellation-stars.png" alt="Constellation of stars" class="constellation-image"/>
+ </div>
+ </div>
+
+ <!-- Center Heading -->
+ <div class="why-trust-center">
+ <h2 class="why-trust-heading">Why Thousands Trust PayMyFees</h2>
+ <p class="why-trust-subheading">Seamless payments and funding built for education</p>
+ </div>
+
+ <!-- Cards Grid -->
+ <div class="trust-cards-grid">
+ <!-- Card 1: Secure & Transparent -->
+ <div class="trust-card trust-card-image-first">
+  <div class="trust-card-image-placeholder-border">
+  <img src="./images/65d5f1a5-4611-4acd-85c9-d4ef6f5a0923_removalai_preview (1).png" alt="Secure Icon" class="trust-card-corner-image">
+  <img src="./images/1ad6a926-6059-4933-8a39-0b6f51bf305b_removalai_preview.png" alt="Padlock" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; height: auto; max-width: 60px; max-height: 60px;">
+  </div>
+  <div class="trust-card-text-content">
+  <h3 class="trust-card-title">Secure & Transparent</h3>
+  <p class="trust-card-description">
+  Secure, transparent & effortless cash flow.
+  </p>
+  <p class="trust-card-description" style="font-size: 0.9rem; color: #9ca3af; margin-bottom: 0;">
+  Experience financial freedom built on trust and clarity. Our platform ensures every transaction is transparent and secure. All transfers are traceable, protected, and crystal clear so you always know where your money goes and how it's working for you.
+  </p>
+  </div>
+ <div class="trust-card-accent"></div>
+ </div>
+
+ <!-- Card 2: No More School Fee Wahala (Large) -->
+ <div class="trust-card trust-card-large">
+ <div class="trust-card-large-content">
+ <h3 class="trust-card-title">No More School Fee Wahala!</h3>
+ <p class="trust-card-subtitle">Get instant funding for your tuition. No more worries</p>
+ <p class="trust-card-description">
+ With PayMyFees you don't have to worry too much about how you will meet up with tuition payment for your studies. We make it easy, no stress no haze!
+ </p>
+ <button class="trust-btn trust-btn-arrow">Learn More</button>
+ </div>
+ <div class="trust-card-image-placeholder">
+ <img src="./images/885130b3-c03e-41c5-840d-b5e8a4a5c849_removalai_preview.png" alt="">
+ </div>
+ <div class="trust-card-accent"></div>
+ </div>
+
+ <!-- Card 3: Fast Loan Approvals -->
+ <div class="trust-card">
+ <div class="key-icon">🔑</div>
+ <h3 class="trust-card-title">Fast Loan Approvals</h3>
+ <p class="trust-card-subtitle">Verified loans in minutes. Super fast.</p>
+ <p class="trust-card-description">
+ Accessing the funds you need for education has never been easier. With PayMyFees, students and schools can apply for verified loans, get instant eligibility checks, and receive approvals within minutes.
+ </p>
+ <div class="trust-card-accent"></div>
+ </div>
+
+ <!-- Card 4: Flexible Repayment -->
+ <div class="trust-card">
+ <h3 class="trust-card-title">Flexible Repayment</h3>
+ <p class="trust-card-description">
+ Choose plans that match your income or term.
+ </p>
+ <p class="trust-card-description" style="font-size: 0.9rem; color: #9ca3af; margin-bottom: 0;">
+ Enjoy flexible payment options designed around your lifestyle. With PayMyFees, you can select plans that fit your income level, study duration, or repayment comfort.
+ </p>
+ <div class="arrow-icon">→</div>
+ <div class="trust-card-accent"></div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Premium Access Section -->
+ <!-- Premium Access Section -->
+ <section class="premium-access">
+ <div class="premium-access-card">
+ <div class="premium-access-content">
+ <h2 class="premium-access-heading">Join Thousands Getting Early Access to Smarter Education Finance</h2>
+ <p class="premium-access-subheading">Be the first to experience effortless tuition payments & flexible student loan plans for schools and learners.</p>
+
+ <form class="premium-form-grid">
+ <div class="premium-form-group">
+ <label class="premium-form-label">Role</label>
+ <select class="premium-form-input premium-form-select">
+ <option value="">Select Role</option>
+ <option value="student">Student</option>
+ <option value="teacher">Teacher</option>
+ <option value="parent">Parent</option>
+ <option value="school">School Administrator</option>
+ </select>
+ </div>
+
+ <div class="premium-form-group">
+ <label class="premium-form-label">Full Name</label>
+ <input type="text" class="premium-form-input" placeholder="Ola Edun">
+ </div>
+
+ <div class="premium-form-group">
+ <label class="premium-form-label">Email</label>
+ <input type="email" class="premium-form-input" placeholder="Olaedun@gmail.com">
+ </div>
+
+ <div class="premium-form-group">
+ <label class="premium-form-label">Phone Number</label>
+ <div class="premium-phone-input-wrapper">
+ <div class="premium-phone-country-selector">
+ <span class="premium-phone-country-flag">🇳🇬</span>
+ <span>+234</span>
+ </div>
+ <input type="tel" class="premium-form-input premium-phone-number-input" placeholder="">
+ </div>
+ </div>
+
+ <button type="submit" class="premium-join-waitlist-btn">Join Waitlist</button>
+ </form>
+ </div>
+ </div>
+ </section>
+
+ <!-- Footer Section -->
+ <footer class="footer">
+ <div class="footer-content">
+ <!-- Column 1: Logo and Tagline -->
+ <div class="footer-column">
+ <div class="footer-logo-container">
+ <img src="./images/Pay My fees icon.png" alt="PayMyFees Icon" class="footer-logo-icon">
+ <span class="footer-logo-text">PayMyFees</span>
+ </div>
+ <p class="footer-tagline">Smart financing for every student and school. Making education accessible through secure, transparent, and flexible financial solutions.</p>
+ 
+ <div class="footer-social">
+ <a href="#" class="footer-social-link" title="Instagram">📷</a>
+ <a href="#" class="footer-social-link" title="X">𝕏</a>
+ <a href="#" class="footer-social-link" title="LinkedIn">in</a>
+ <a href="#" class="footer-social-link" title="TikTok">🎵</a>
+ </div>
+
+ <div class="footer-copyright">
+ <span class="footer-copyright-text">© 2025 PayMyFees. All rights reserved.</span>
+ <span class="footer-mission">Building financial access for every learner.</span>
+ </div>
+ </div>
+
+ <!-- Column 2: Explore -->
+ <div class="footer-column">
+ <h3 class="footer-column-title">Explore</h3>
+ <a href="#" class="footer-column-link">About Us</a>
+ <a href="#" class="footer-column-link">Features</a>
+ </div>
+
+ <!-- Column 3: Get In Touch -->
+ <div class="footer-column">
+ <h3 class="footer-column-title">Get In Touch</h3>
+ <div class="footer-contact-item">
+ <span>support@paymyfees.com</span>
+ </div>
+ <div class="footer-contact-item">
+ <span>+44 7454 703690</span>
+ </div>
+ </div>
+
+ <!-- Column 4: Large Tagline -->
+ <div class="footer-column">
+ <h2 class="footer-tagline-large">The Future of Education Finance Starts Here</h2>
+ </div>
+ </div>
+ </footer>
+</body>
+</html>
