@@ -31,6 +31,7 @@
  align-items: center;
  z-index: 1000;
  box-shadow: none;
+ position: relative; /* Ensure hamburger is positioned relative to nav */
  }
 
  .logo-container {
@@ -482,48 +483,61 @@ transform: none;
 
  @media (max-width: 1024px) {
  nav { padding: 1rem 2rem; }
- .nav-menu { gap: 2rem; }
+ .nav-menu { display: none; }
+ .nav-cta { display: none; }
+ .hamburger-menu { display: flex; }
  .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; gap: 2rem; min-height: auto; }
  .hero-heading { font-size: 3rem; }
  .hero-subheading { max-width: 600px; }
  .image-container { max-width: 420px; }
  .card-secure { right: 5%; width: 260px; }
  .card-tuition { left: 5%; width: 240px; }
+ .mobile-sidebar {
+ padding: 1.5rem;
+ }
  }
 
  @media (max-width: 768px) {
- .hero-heading-wrapper {
- gap: 1rem;
- }
- 
- .hero-heading-icon {
- width: 45px;
- height: 45px;
+ .hamburger-menu {
+ display: flex;
  }
 
  nav {
  padding: 0.875rem 1.5rem;
- flex-wrap: wrap;
- gap: 1rem;
- position: absolute;
  }
- .logo-text { font-size: 1.25rem; }
- .nav-menu { gap: 1rem; order: 3; width: 100%; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
- .nav-menu a { font-size: 0.85rem; }
-
- .hero { padding: 7rem 1.5rem 2rem; }
- .hero-heading { font-size: 2.4rem; }
- .hero-buttons { flex-direction: column; gap: 0.75rem; }
- .btn { width: 100%; }
- .image-container { max-width: 340px; }
- .bg-shape { width: 240px; height: 240px; }
- .card-secure { top: 10%; right: 0; width: 220px; }
- .card-tuition { bottom: 10%; left: 0; width: 210px; }
- .card { padding: 1rem; }
- .card-title { font-size: 0.9rem; }
- .card-description { font-size: 0.75rem; }
  }
 
+ @media (max-width: 480px) {
+ nav { padding: 0.75rem 1rem; }
+ .logo-container { gap: 0.5rem; }
+ .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+ .logo-text { font-size: 1rem; }
+ 
+ /* Hide desktop nav */
+ .nav-menu { display: none; }
+ .nav-cta { display: none; }
+ .hamburger-menu { display: flex; }
+
+ .hero { padding: 6.5rem 1rem 1.5rem; grid-template-columns: 1fr; }
+ .hero-heading-wrapper {
+ gap: 0.75rem;
+ flex-direction: column;
+ }
+ 
+ .hero-heading-icon {
+ width: 40px;
+ height: 40px;
+ margin-top: 0;
+ }
+ 
+ .hero-heading { font-size: 1.9rem; }
+ .hero-subheading { font-size: 0.98rem; }
+ .btn { font-size: 0.9rem; padding: 0.75rem 1.5rem; }
+ .image-container { max-width: 100%; }
+ .card-secure { width: 190px; padding: 0.875rem; }
+ .card-tuition { width: 180px; padding: 0.875rem; }
+ }
+ 
  /* Early Access Section */
  .early-access {
  padding: 1rem 3rem;
@@ -759,7 +773,8 @@ transform: none;
  .logo-container { gap: 0.5rem; }
  .logo-icon { width: 32px; height: 32px; font-size: 16px; }
  .logo-text { font-size: 1rem; }
- .nav-menu { display: none; }
+ 
+ .hamburger-menu { display: flex; }
 
  .hero { padding: 6.5rem 1rem 1.5rem; grid-template-columns: 1fr; }
  .hero-heading-wrapper {
@@ -781,6 +796,200 @@ transform: none;
  .card-tuition { width: 180px; padding: 0.875rem; }
  }
 
+ /* Hamburger Menu Styles */
+ .hamburger-menu {
+ display: none;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ width: 30px;
+ height: 30px;
+ background: transparent;
+ border: none;
+ cursor: pointer;
+ z-index: 1100;
+ }
+
+ .hamburger-menu span {
+ display: block;
+ width: 100%;
+ height: 3px;
+ background: #001f54;
+ margin-bottom: 4px;
+ transition: all 0.3s ease;
+ }
+
+ .hamburger-menu.open span:nth-child(1) {
+ transform: rotate(45deg) translate(5px, 5px);
+ }
+
+ .hamburger-menu.open span:nth-child(2) {
+ opacity: 0;
+ }
+
+ .hamburger-menu.open span:nth-child(3) {
+ transform: rotate(-45deg) translate(5px, -5px);
+ }
+
+ .mobile-sidebar {
+ display: none;
+ position: fixed;
+ top: 0;
+ left: 0;
+ bottom: 0;
+ width: 250px;
+ background: #ffffff;
+ padding: 2rem;
+ box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+ z-index: 1200;
+ transform: translateX(-100%);
+ transition: transform 0.3s ease;
+ }
+
+ .mobile-sidebar.open {
+ transform: translateX(0);
+ }
+
+ .sidebar-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 2rem;
+ }
+
+ .close-sidebar {
+ background: transparent;
+ border: none;
+ font-size: 1.5rem;
+ color: #001f54;
+ cursor: pointer;
+ transition: color 0.3s ease;
+ }
+
+ .close-sidebar:hover {
+ color: #001844;
+ }
+
+ .sidebar-menu {
+ display: flex;
+ flex-direction: column;
+ gap: 1.5rem;
+ }
+
+ .sidebar-link {
+ font-size: 1rem;
+ color: #1a1a1a;
+ text-decoration: none;
+ transition: color 0.3s ease;
+ }
+
+ .sidebar-link:hover {
+ color: #001f54;
+ }
+
+ @media (max-width: 1024px) {
+ .hamburger-menu {
+ display: flex;
+ }
+ 
+ nav {
+ padding: 1rem 2rem;
+ }
+
+ .nav-menu {
+ display: none;
+ }
+
+ .mobile-sidebar {
+ padding: 1.5rem;
+ }
+ }
+
+ @media (max-width: 768px) {
+ .hero {
+ padding: 7rem 1.5rem 2rem;
+ }
+ 
+ .hero-heading {
+ font-size: 2.4rem;
+ }
+ 
+ .hero-buttons {
+ flex-direction: column;
+ gap: 0.75rem;
+ }
+ 
+ .btn {
+ width: 100%;
+ }
+ 
+ .image-container {
+ max-width: 340px;
+ }
+ 
+ .bg-shape {
+ width: 240px;
+ height: 240px;
+ }
+ 
+ .card-secure {
+ top: 10%;
+ right: 0;
+ width: 220px;
+ }
+ 
+ .card-tuition {
+ bottom: 10%;
+ left: 0;
+ width: 210px;
+ }
+ 
+ .card {
+ padding: 1rem;
+ }
+ 
+ .card-title {
+ font-size: 0.9rem;
+ }
+ 
+ .card-description {
+ font-size: 0.75rem;
+ }
+ 
+ .mobile-sidebar {
+ padding: 1.5rem;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .hero {
+ padding: 6.5rem 1rem 1.5rem;
+ grid-template-columns: 1fr;
+ }
+ 
+ .hero-heading-wrapper {
+ gap: 0.75rem;
+ flex-direction: column;
+ }
+ 
+ .hero-heading-icon {
+ width: 40px;
+ height: 40px;
+ margin-top: 0;
+ }
+ 
+ .hero-heading { font-size: 1.9rem; }
+ .hero-subheading { font-size: 0.98rem; }
+ .btn { font-size: 0.9rem; padding: 0.75rem 1.5rem; }
+ .image-container { max-width: 100%; }
+ .card-secure { width: 190px; padding: 0.875rem; }
+ .card-tuition { width: 180px; padding: 0.875rem; }
+ 
+ .mobile-sidebar {
+ padding: 1rem;
+ }
+ }
+ 
  /* Why Thousands Trust Section */
  .why-trust {
  position: relative;
@@ -1107,10 +1316,21 @@ transform: none;
  grid-template-columns: 1fr;
  }
 
+ .trust-card:nth-child(1) {
+ grid-column: auto;
+ grid-row: auto;
+ }
+
  .trust-card-large {
  grid-row: auto;
  grid-column: auto;
  grid-template-columns: 1fr;
+ }
+
+ .trust-card:nth-child(3),
+ .trust-card:nth-child(4) {
+ grid-column: auto;
+ grid-row: auto;
  }
  }
 
@@ -1183,6 +1403,17 @@ transform: none;
 
  .trust-card-title {
  font-size: 1.1rem;
+ }
+
+ .trust-card:nth-child(1) {
+ grid-column: auto;
+ grid-row: auto;
+ }
+
+ .trust-card:nth-child(3),
+ .trust-card:nth-child(4) {
+ grid-column: auto;
+ grid-row: auto;
  }
 
  .trust-card-description {
@@ -1943,7 +2174,7 @@ transform: none;
  <a href="#" class="footer-social-link" title="Instagram">📷</a>
  <a href="#" class="footer-social-link" title="X">𝕏</a>
  <a href="#" class="footer-social-link" title="LinkedIn">in</a>
- <a href="#" class="footer-social-link" title="TikTok">🎵</a>
+ <a href="#" class="footer-social-link" title="TikTok">🎬</a>
  </div>
 
  <div class="footer-copyright">
@@ -1976,5 +2207,55 @@ transform: none;
  </div>
  </div>
  </footer>
+
+ <!-- Hamburger Menu Toggle (Mobile) -->
+ <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+  <span></span>
+  <span></span>
+  <span></span>
+ </button>
+
+ <!-- Mobile Sidebar -->
+ <div class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header">
+   <div class="logo-container">
+    <div class="logo-icon">P</div>
+    <span class="logo-text">PayMyFees</span>
+   </div>
+   <button class="close-sidebar" id="closeSidebar">✕</button>
+  </div>
+  <div class="sidebar-menu">
+   <a href="#how-it-works" class="sidebar-link">How It Works</a>
+   <a href="#for-students" class="sidebar-link">For Students</a>
+   <a href="#for-schools" class="sidebar-link">For Schools</a>
+   <a href="#contact" class="sidebar-link">Contact Us</a>
+   <button class="btn-waitlist-nav sidebar-btn">Join Waitlist</button>
+  </div>
+ </div>
+
+ <script>
+ // Mobile menu toggle
+ const hamburgerMenu = document.getElementById('hamburgerMenu');
+ const mobileSidebar = document.getElementById('mobileSidebar');
+ const closeSidebar = document.getElementById('closeSidebar');
+
+ hamburgerMenu.addEventListener('click', () => {
+ hamburgerMenu.classList.toggle('open');
+ mobileSidebar.classList.add('open');
+ });
+
+ closeSidebar.addEventListener('click', () => {
+ mobileSidebar.classList.remove('open');
+ hamburgerMenu.classList.remove('open'); // Also close hamburger animation
+ });
+
+ // Close mobile menu when clicking outside
+ window.addEventListener('click', (e) => {
+ if (!mobileSidebar.contains(e.target) && !hamburgerMenu.contains(e.target)) {
+ mobileSidebar.classList.remove('open');
+ }
+ hamburgerMenu.classList.remove('open');
+ });
+ </script>
 </body>
 </html>
